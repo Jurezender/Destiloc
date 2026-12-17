@@ -29,7 +29,12 @@ export interface HistoricoScans {
   scans: ItemHistorico[];
 }
 
-// Calcula a distância em km entre dois pontos geográficos (fórmula de Haversine).
+// Calcula a distância em km entre dois pontos geográficos pela fórmula de Haversine.
+// É a Equação 5.1 do TCC, d = 2R · arcsin(√a), escrita aqui na forma equivalente
+// d = 2R · atan2(√a, √(1 − a)). As duas dão o mesmo resultado, mas a forma com atan2
+// é mais estável numericamente, porque não falha quando o arredondamento deixa "a"
+// um pouco acima de 1. R é o raio médio da Terra (6.371 km), e as latitudes e
+// longitudes são convertidas de graus para radianos antes do cálculo.
 export function haversine(
   lat1: number,
   lon1: number,
